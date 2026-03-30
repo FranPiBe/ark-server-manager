@@ -1,0 +1,82 @@
+# Byte-compiled / C extensions
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging (hatch, setuptools, etc.)
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment and secrets (keep .env.example tracked)
+.env
+.env.local
+.env.*
+!.env.example
+credentials.json
+token.json
+*.token.json
+client_secret*.json
+service-account*.json
+.ark-drive-token.json
+.ark-session.json
+
+# Local notebooks (omit from repo unless you intentionally publish examples)
+notebooks/*
+
+# IDE / editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Testing / typechecking / linters
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.hypothesis/
+.dmypy.json
+dmypy/
+
+# Project runtime (local world, backups, logs — not for the repo)
+data/
+logs/
+backups/
+*.log
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+ehthumbs.db

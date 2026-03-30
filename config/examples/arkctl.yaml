@@ -1,0 +1,59 @@
+# Optional YAML overlay; load with ARK_YAML_CONFIG=./arkctl.yaml
+# Values here override defaults; environment variables still win for pydantic-settings.
+
+app_name: ark-server-manager
+environment: production
+
+paths:
+  data_dir: ./data
+  # Map folder ARK writes to (see ARK_PATHS__WORLD_RUNTIME_PATH in .env.example)
+  # world_runtime_path: C:/ARK/ShooterGame/Saved/SavedArks/TheIsland_WP
+
+storage:
+  backend: local_folder
+  shared_root: Z:/ArkSharedWorld
+
+lock:
+  filename: .ark-lock.json
+  stale_after_seconds: 7200
+
+server:
+  executable: C:/ARK/ShooterGame/Binaries/Win64/ShooterGameServer.exe
+  # Structures Plus (731604991): pull para craft/reparar; Workshop + descarga automática al primer arranque.
+  start_args:
+    - "TheIsland?listen?SessionName=Portable"
+    - "-server"
+    - "-log"
+    - "-mods=731604991"
+  working_directory: C:/ARK
+  # RCON (TCP): same as ARK_SERVER__RCON__*; map URL should include ?RCONEnabled=True?RCONPort=<port>
+  # Faster progression: merged into the first start_arg (map URL) on each arkctl start.
+  # Omit keys you do not want to set. Same names as GameUserSettings.ini [ServerSettings].
+  rates:
+    xp_multiplier: 2
+    taming_speed_multiplier: 3
+    harvest_amount_multiplier: 2
+    # harvest_health_multiplier: 1
+    # difficulty_offset: 1
+  rcon:
+    enabled: true
+    host: 127.0.0.1
+    port: 27020
+    password: your_admin_password
+    timeout_seconds: 45
+    # save_timeout_seconds: 600  # optional; long saveworld on heavy mod lists
+    save_command: saveworld
+
+sync:
+  manifest_name: .ark-world-manifest.json
+  world_remote_subdir: world
+
+backup:
+  local_retention_count: 20
+
+checkpoint:
+  remote_subdir: checkpoints
+  compression: zip
+
+logging:
+  level: INFO

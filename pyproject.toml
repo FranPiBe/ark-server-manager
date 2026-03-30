@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ark-server-manager"
+version = "0.1.0"
+description = "CLI to manage a portable ARK dedicated server with shared-folder sync, locking, and backups."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<4"
+authors = [{ name = "Ark Server Manager contributors" }]
+keywords = ["ark", "game-server", "cli", "sync", "backup"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed",
+]
+dependencies = [
+  "typer>=0.12.3",
+  "pydantic>=2.6",
+  "pydantic-settings>=2.2",
+  "PyYAML>=6.0.1",
+  "google-api-python-client (>=2.193.0,<3.0.0)",
+  "google-auth-httplib2 (>=0.3.0,<0.4.0)",
+  "google-auth-oauthlib (>=1.3.0,<2.0.0)",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=4.1",
+  "ruff>=0.4",
+  "black>=24.0",
+  "mypy>=1.9",
+  "types-PyYAML>=6.0",
+]
+
+[project.scripts]
+arkctl = "ark_server_manager.cli.main:app"
+
+[tool.hatch.build]
+sources = ["src"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/ark_server_manager", "README.md", "docs", "config"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --import-mode=importlib"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "TID"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+mypy_path = "src"
+packages = ["ark_server_manager"]
+
+[[tool.mypy.overrides]]
+module = "ark_server_manager.infra.storage.drive_storage"
+disable_error_code = ["import-untyped", "no-untyped-call"]
