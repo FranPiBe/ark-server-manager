@@ -120,10 +120,6 @@ Ver [docs/operational-flow.md](docs/operational-flow.md).
 - Modo “detached” multiplataforma con supervisión del PID.
 - Tests de integración end-to-end con ejecutable fake.
 
-## Nombre del repositorio
-
-El paquete PyPI/proyecto se llama **ark-server-manager**. Si tu carpeta sigue llamándose `ark-portable`, puedes renombrarla a `ark-server-manager` para alinear con el nombre publicado; no es obligatorio para ejecutar el código.
-
 ## Licencia
 
-MIT (ajusta según tu preferencia).
+MIT
